@@ -8,14 +8,12 @@ description: "Use before reviewing or updating citius-api-go, the generated Go p
 ## Scope
 
 This is a generated contract module, not a Go SDK or a crypto implementation.
-Module: `github.com/agile-crypto/citius-api-go`; Go directive: `1.26`.
+Module: `github.com/agile-crypto/citius-api-go`; the Go directive is in `citius-api-go/go.mod`.
 Sources and generator configuration belong to the separate `api` repository.
-There are 41 tracked generated Go files plus `go.mod` and `go.sum`.
-No handwritten Go, proto sources, tests, Makefile or destination CI is tracked here.
-
-Snapshot: `05b60d9`, branch `feature/pkcs11-provider`.
-Current generated headers record protoc-gen-go v1.36.12 and protoc-gen-go-grpc v1.6.2.
-Those header versions are observations, not pins in api's remote-plugin template.
+Tracked content is generated Go under `gen/go/`, `go.mod`, `go.sum` and the installed
+release workflow `citius-api-go/.github/workflows/tag-generated-release.yml`.
+No handwritten Go, proto sources, tests, Makefile or PR verification CI is tracked here.
+Generated headers record generator versions; those are observations, not pins in api's remote-plugin template.
 
 ## Layout and dependencies
 
@@ -65,11 +63,11 @@ It does not permit manually generated business logic or graph artifacts in commi
 | api/proto: `buf lint` | Exact upstream publication lint gate |
 | api/proto: `buf generate` | Exact generator command; run only in a writable disposable/source checkout |
 | Assembled destination: `go mod tidy` then `go build ./...` | Exact upstream publication gate; tidy changes module metadata |
-| citius-api-go: `GOWORK=off GOFLAGS=-mod=readonly go build ./...` | Confirmed non-mutating build; passed locally |
-| citius-api-go: `GOWORK=off GOFLAGS=-mod=readonly go vet ./...` | Additional confirmed check; passed, not upstream CI |
+| citius-api-go: `GOWORK=off GOFLAGS=-mod=readonly go build ./...` | Non-mutating build |
+| citius-api-go: `GOWORK=off GOFLAGS=-mod=readonly go vet ./...` | Additional check, not upstream CI |
 
 For dependency inspection, `GOWORK=off GOFLAGS=-mod=readonly go list -f
-'{{.ImportPath}} {{.Imports}}' ./...` confirmed four packages and no core/server imports.
+'{{.ImportPath}} {{.Imports}}' ./...` lists the packages and shows no core/server imports.
 There are no package unit tests, lint config, tracked hooks or `make ci` here.
 Do not claim a generated build tests runtime validation or cryptographic behavior.
 Review/test downstream core/server/SDKs with their own checks after a dependency update.
@@ -84,7 +82,7 @@ Generation, tidy, publication and destination tagging outcomes remain unconfirme
 5. **APIGO-5:** Keep generated runtime/version assertions and API shape intact.
 6. **APIGO-6:** Generated annotations do not execute validation; runtime consumers must call a validator.
 7. **APIGO-7:** Review a complete source-SHA-linked regeneration, including tidy's dependency changes.
-8. **APIGO-8:** Do not promise automatic tags until the release workflow is actually installed.
+8. **APIGO-8:** Only a merged `generated/v*` PR is tagged by the installed release workflow; `generated/main` is not a release.
 9. **R1.6:** Proto/domain conversion belongs in core, not these bindings.
 10. **R1.10:** Generated-only publication is scoped; never stage graph artifacts or duplicate public source trees.
 11. **R5.5:** Generated messages and String methods are not secret-redacted; do not log private material.

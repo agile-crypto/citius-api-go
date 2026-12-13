@@ -744,7 +744,7 @@ func RegisterCryptoServiceHandlerServer(ctx context.Context, mux *runtime.ServeM
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/caas.crypto.v1.CryptoService/VerifyWithPublicKey", runtime.WithHTTPPathPattern("/v1/verify/publickey"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/caas.crypto.v1.CryptoService/VerifyWithPublicKey", runtime.WithHTTPPathPattern("/v1/verify:publickey"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1006,7 +1006,7 @@ func RegisterCryptoServiceHandlerClient(ctx context.Context, mux *runtime.ServeM
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/caas.crypto.v1.CryptoService/VerifyWithPublicKey", runtime.WithHTTPPathPattern("/v1/verify/publickey"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/caas.crypto.v1.CryptoService/VerifyWithPublicKey", runtime.WithHTTPPathPattern("/v1/verify:publickey"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1035,7 +1035,7 @@ var (
 	pattern_CryptoService_Xof_0                 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "xof"}, ""))
 	pattern_CryptoService_GenerateRandom_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "random", "generate"}, ""))
 	pattern_CryptoService_SeedRandom_0          = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "random", "seed"}, ""))
-	pattern_CryptoService_VerifyWithPublicKey_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "verify", "publickey"}, ""))
+	pattern_CryptoService_VerifyWithPublicKey_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "verify"}, "publickey"))
 )
 
 var (

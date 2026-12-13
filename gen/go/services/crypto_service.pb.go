@@ -45,7 +45,7 @@ const file_services_crypto_service_proto_rawDesc = "" +
 	"\x0eGenerateRandom\x12%.caas.crypto.v1.GenerateRandomRequest\x1a&.caas.crypto.v1.GenerateRandomResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/v1/random/generate\x12o\n" +
 	"\n" +
 	"SeedRandom\x12!.caas.crypto.v1.SeedRandomRequest\x1a\".caas.crypto.v1.SeedRandomResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/random/seed\x12\x8f\x01\n" +
-	"\x13VerifyWithPublicKey\x12*.caas.crypto.v1.VerifyWithPublicKeyRequest\x1a+.caas.crypto.v1.VerifyWithPublicKeyResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/v1/verify/publickeyB@Z>github.com/agile-crypto/citius-api-go/gen/go/services;servicesb\x06proto3"
+	"\x13VerifyWithPublicKey\x12*.caas.crypto.v1.VerifyWithPublicKeyRequest\x1a+.caas.crypto.v1.VerifyWithPublicKeyResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/v1/verify:publickeyB@Z>github.com/agile-crypto/citius-api-go/gen/go/services;servicesb\x06proto3"
 
 var file_services_crypto_service_proto_goTypes = []any{
 	(*messages.EncryptRequest)(nil),              // 0: caas.crypto.v1.EncryptRequest
